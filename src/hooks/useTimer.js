@@ -198,8 +198,8 @@ export function useTimer() {
             result.newFocusMinutes >= dailyGoalMinutes
           ) {
             notify({
-              title: 'Daily focus goal achieved',
-              description: `You reached ${dailyGoalMinutes} minutes of focus today.`,
+              title: 'Aaj ka goal ho gaya!',
+              description: `${dailyGoalMinutes} min poore.`,
               tone: 'mint',
               sound: 'goal',
               browser: true,
@@ -208,7 +208,7 @@ export function useTimer() {
             });
             publishEvent({
               type: 'daily_goal',
-              message: `${profile?.displayName || 'Your partner'} hit the daily focus goal!`,
+              message: `${profile?.displayName || 'Partner'} ka aaj ka goal ho gaya!`,
             });
           }
         }
@@ -252,10 +252,8 @@ export function useTimer() {
     const nextState = createIdleTimerState(nextType, settings, nextCompletedCount);
 
     notify({
-      title: isFocus ? 'Focus session completed' : 'Break completed',
-      description: isFocus
-        ? `Great work. Ready for a ${nextType === TIMER_TYPES.LONG_BREAK ? 'long' : 'short'} break?`
-        : 'Time to ease back into focus mode.',
+      title: isFocus ? 'Ho gaya!' : 'Break khatam',
+      description: isFocus ? 'Break le lo ab.' : 'Wapas padhai pe.',
       tone: isFocus ? 'lavender' : 'pink',
       sound: isFocus ? 'complete' : 'break',
       browser: true,

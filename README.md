@@ -1,4 +1,4 @@
-# Parallel — A Shared Study Space for Two
+# dumbStudy
 
 Parallel is a private, real-time virtual study room built for two people (a couple or study partners) to stay focused together, share live presence and Pomodoro countdowns, sketch on a collaborative drawing board, and track combined academic progress.
 

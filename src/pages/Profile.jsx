@@ -190,11 +190,7 @@ export default function Profile() {
     <main className="page-container">
       <div className="page-header">
         <div>
-          <div className="page-eyebrow">Account & Preferences</div>
-          <h1 className="page-title">Profile</h1>
-          <p className="page-subtitle">
-            Manage your appearance, Pomodoro defaults, notifications, and private room.
-          </p>
+          <h1 className="page-title">Me</h1>
         </div>
 
         <button type="button" className="btn btn-secondary btn-sm" onClick={handleLogout}>
@@ -225,7 +221,7 @@ export default function Profile() {
                   onClick={() => fileInputRef.current?.click()}
                 >
                   <Upload size={14} />
-                  <span>Upload photo</span>
+                  <span>Photo lagao</span>
                 </button>
                 {photoURL && (
                   <button
@@ -233,7 +229,7 @@ export default function Profile() {
                     className="btn btn-ghost btn-sm"
                     onClick={() => setPhotoURL('')}
                   >
-                    Remove photo
+                    Hatao
                   </button>
                 )}
               </div>
@@ -255,7 +251,7 @@ export default function Profile() {
 
           <div className="profile-two-col">
             <label className="field">
-              <span className="field-label">Display name</span>
+              <span className="field-label">Naam</span>
               <input
                 type="text"
                 className="input"
@@ -273,10 +269,10 @@ export default function Profile() {
           </div>
 
           <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 18 }}>
-            <h2 className="section-title" style={{ marginBottom: 14 }}>Timer defaults &amp; goal</h2>
+            <h2 className="section-title" style={{ marginBottom: 14 }}>Timer defaults</h2>
             <div className="settings-grid">
               <label className="field">
-                <span className="field-label">Focus (min)</span>
+                <span className="field-label">Padho (min)</span>
                 <input
                   type="number"
                   className="input mono"
@@ -287,7 +283,7 @@ export default function Profile() {
                 />
               </label>
               <label className="field">
-                <span className="field-label">Short break</span>
+                <span className="field-label">Break</span>
                 <input
                   type="number"
                   className="input mono"
@@ -298,7 +294,7 @@ export default function Profile() {
                 />
               </label>
               <label className="field">
-                <span className="field-label">Long break</span>
+                <span className="field-label">Lamba</span>
                 <input
                   type="number"
                   className="input mono"
@@ -311,7 +307,7 @@ export default function Profile() {
             </div>
 
             <label className="field" style={{ marginTop: 14 }}>
-              <span className="field-label">Daily focus goal (minutes)</span>
+              <span className="field-label">Daily goal (min)</span>
               <input
                 type="number"
                 className="input mono"
@@ -321,22 +317,18 @@ export default function Profile() {
                 value={goalMinutes}
                 onChange={(e) => setGoalMinutes(e.target.value)}
               />
-              <span className="field-hint">
-                Common goals: 120m (2h), 180m (3h), 240m (4h). Updates room goal for both partners.
-              </span>
             </label>
           </div>
 
           <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 14 }}>
-            <h2 className="section-title" style={{ marginBottom: 6 }}>Notifications</h2>
+            <h2 className="section-title" style={{ marginBottom: 6 }}>Alerts</h2>
 
             <div className="toggle-row">
               <div>
                 <div style={{ fontSize: 13.5, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 7 }}>
                   <Volume2 size={15} color="#5D92C1" />
-                  <span>Notification sounds</span>
+                  <span>Sound</span>
                 </div>
-                <div className="field-hint">Play a soft chime when sessions finish or your partner joins.</div>
               </div>
               <button
                 type="button"
@@ -357,9 +349,8 @@ export default function Profile() {
               <div>
                 <div style={{ fontSize: 13.5, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 7 }}>
                   <Bell size={15} color="#5D92C1" />
-                  <span>Browser notifications</span>
+                  <span>Browser alerts</span>
                 </div>
-                <div className="field-hint">Show desktop alerts only after granting browser permission.</div>
               </div>
               <button
                 type="button"
@@ -375,34 +366,34 @@ export default function Profile() {
 
           <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
             <button type="submit" className="btn btn-primary btn-lg" disabled={saving}>
-              {saving ? 'Saving…' : 'Save changes'}
+              {saving ? 'Ruko…' : 'Save'}
             </button>
           </div>
         </form>
 
         <div className="dashboard-side">
           <div className="card">
-            <h2 className="section-title" style={{ marginBottom: 12 }}>Private study room</h2>
+            <h2 className="section-title" style={{ marginBottom: 12 }}>Room</h2>
             {room ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div>
-                  <div className="field-label" style={{ marginBottom: 6 }}>Invitation code</div>
+                  <div className="field-label" style={{ marginBottom: 6 }}>Code</div>
                   <div className="invite-box">
                     <span className="invite-code-text">{room.inviteCode}</span>
                     <button type="button" className="btn btn-secondary btn-sm" onClick={handleCopyCode}>
                       {copied ? <Check size={14} /> : <Copy size={14} />}
-                      <span>{copied ? 'Copied' : 'Copy'}</span>
+                      <span>{copied ? 'Copy ho gaya' : 'Copy'}</span>
                     </button>
                   </div>
                 </div>
 
                 <div className="card-subtle">
-                  <div className="field-label" style={{ marginBottom: 6 }}>Members ({partnerMember ? '2 / 2' : '1 / 2'})</div>
+                  <div className="field-label" style={{ marginBottom: 6 }}>Log ({partnerMember ? '2 / 2' : '1 / 2'})</div>
                   <div style={{ fontSize: 13.5, color: 'var(--text-primary)' }}>
-                    {displayName || 'You'}
+                    {displayName || 'Tum'}
                   </div>
                   <div style={{ fontSize: 13.5, color: partnerMember ? 'var(--text-primary)' : 'var(--text-muted)', marginTop: 4 }}>
-                    {partnerMember ? partnerMember.displayName : 'Waiting for partner to join'}
+                    {partnerMember ? partnerMember.displayName : 'Abhi koi nahi aaya'}
                   </div>
                 </div>
 
@@ -412,7 +403,7 @@ export default function Profile() {
                   onClick={() => setLeaveModalOpen(true)}
                 >
                   <DoorOpen size={15} />
-                  <span>Leave study room</span>
+                  <span>Room chhodo</span>
                 </button>
               </div>
             ) : (
@@ -431,21 +422,20 @@ export default function Profile() {
       <Modal
         open={leaveModalOpen}
         onClose={() => setLeaveModalOpen(false)}
-        title="Leave this study room?"
+        title="Room chhodna hai?"
         footer={
           <>
             <button type="button" className="btn btn-secondary" onClick={() => setLeaveModalOpen(false)}>
-              Cancel
+              Nahi
             </button>
             <button type="button" className="btn btn-danger" onClick={handleLeaveRoom} disabled={leaving}>
-              {leaving ? 'Leaving…' : 'Leave room'}
+              {leaving ? 'Ruko…' : 'Haan, chhodo'}
             </button>
           </>
         }
       >
         <p className="secondary" style={{ fontSize: 14, lineHeight: 1.55 }}>
-          You&apos;ll be disconnected from this room&apos;s live timer, status updates, and shared drawing board.
-          If you are the last member, the room will be removed.
+          Pakka room se bahar jana hai?
         </p>
       </Modal>
     </main>

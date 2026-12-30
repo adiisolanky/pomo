@@ -57,14 +57,14 @@ export default function TimerSettingsModal({ open, onClose, currentSettings, dai
     <Modal
       open={open}
       onClose={onClose}
-      title="Timer & goal settings"
+      title="Timer settings"
       footer={
         <>
           <button type="button" className="btn btn-secondary" onClick={onClose} disabled={saving}>
             Cancel
           </button>
           <button type="submit" form="timer-settings-form" className="btn btn-primary" disabled={saving}>
-            {saving ? 'Saving…' : 'Save changes'}
+            {saving ? 'Ruko…' : 'Save'}
           </button>
         </>
       }
@@ -74,7 +74,7 @@ export default function TimerSettingsModal({ open, onClose, currentSettings, dai
 
         <div className="settings-grid">
           <label className="field">
-            <span className="field-label">Focus (min)</span>
+            <span className="field-label">Padho (min)</span>
             <input
               type="number"
               className="input mono"
@@ -85,7 +85,7 @@ export default function TimerSettingsModal({ open, onClose, currentSettings, dai
             />
           </label>
           <label className="field">
-            <span className="field-label">Short break</span>
+            <span className="field-label">Break (min)</span>
             <input
               type="number"
               className="input mono"
@@ -96,7 +96,7 @@ export default function TimerSettingsModal({ open, onClose, currentSettings, dai
             />
           </label>
           <label className="field">
-            <span className="field-label">Long break</span>
+            <span className="field-label">Lamba (min)</span>
             <input
               type="number"
               className="input mono"
@@ -109,7 +109,7 @@ export default function TimerSettingsModal({ open, onClose, currentSettings, dai
         </div>
 
         <label className="field">
-          <span className="field-label">Daily focus goal (minutes)</span>
+          <span className="field-label">Daily goal (min)</span>
           <input
             type="number"
             className="input mono"
@@ -119,9 +119,6 @@ export default function TimerSettingsModal({ open, onClose, currentSettings, dai
             value={goalMinutes}
             onChange={(e) => setGoalMinutes(e.target.value)}
           />
-          <span className="field-hint">
-            Quick presets: 120 min (2h), 180 min (3h), 240 min (4h). Long break triggers after 4 completed focus sessions.
-          </span>
         </label>
       </form>
     </Modal>

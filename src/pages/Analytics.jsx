@@ -44,11 +44,7 @@ export default function Analytics() {
     <main className="page-container">
       <div className="page-header">
         <div>
-          <div className="page-eyebrow">Progress & Insights</div>
-          <h1 className="page-title">Analytics</h1>
-          <p className="page-subtitle">
-            Real focus data from your private room — no estimates or filler.
-          </p>
+          <h1 className="page-title">Stats</h1>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -89,27 +85,27 @@ export default function Analytics() {
       {/* Combined Lifetime Stats */}
       <section className="stats-grid" aria-label="Combined study statistics">
         <StatCard
-          label="Total studied together"
+          label="Saath mein"
           value={`${formatHoursDecimal(statsSummary.combinedTotalMinutes)}h`}
           subtitle={
             partnerMember
-              ? `${formatMinutesHuman(statsSummary.userTotalMinutes)} you • ${formatMinutesHuman(statsSummary.partnerTotalMinutes)} ${partnerMember.displayName.split(' ')[0]}`
-              : `${formatMinutesHuman(statsSummary.userTotalMinutes)} logged so far`
+              ? `${formatMinutesHuman(statsSummary.userTotalMinutes)} tum • ${formatMinutesHuman(statsSummary.partnerTotalMinutes)} ${partnerMember.displayName.split(' ')[0]}`
+              : `${formatMinutesHuman(statsSummary.userTotalMinutes)} ab tak`
           }
           icon={Clock}
           tone="lavender"
         />
 
         <StatCard
-          label="Total completed sessions"
+          label="Sessions"
           value={statsSummary.combinedTotalSessions}
-          subtitle={`${statsSummary.todayUserSessions} completed by you today`}
+          subtitle={`Aaj ${statsSummary.todayUserSessions}`}
           icon={CheckCircle2}
           tone="pink"
         />
 
         <StatCard
-          label="Longest study day"
+          label="Best day"
           value={
             statsSummary.longestDay.minutes > 0
               ? formatMinutesHuman(statsSummary.longestDay.minutes)
@@ -118,16 +114,16 @@ export default function Analytics() {
           subtitle={
             statsSummary.longestDay.date
               ? formatMonthDay(statsSummary.longestDay.date)
-              : 'No study days logged yet'
+              : 'Abhi koi nahi'
           }
           icon={Calendar}
           tone="mint"
         />
 
         <StatCard
-          label="Shared streak"
+          label="Streak"
           value={`${statsSummary.sharedStreak}d`}
-          subtitle={`Daily goal: ${dailyGoalPct}% reached today`}
+          subtitle={`Aaj ${dailyGoalPct}%`}
           icon={Flame}
           tone="amber"
         />
@@ -138,12 +134,12 @@ export default function Analytics() {
         <div className="section-heading">
           <div>
             <h2 className="section-title">
-              {view === 'weekly' ? 'Weekly focus comparison' : 'Monthly focus trend (30 days)'}
+              {view === 'weekly' ? 'Is hafte' : '30 din'}
             </h2>
             <p className="field-hint" style={{ marginTop: 2 }}>
               {view === 'weekly'
-                ? `${formatMinutesHuman(statsSummary.weekly.totalMinutes)} combined over the last 7 days`
-                : `${formatMinutesHuman(statsSummary.monthly.totalMinutes)} total • ${formatMinutesHuman(statsSummary.monthly.avgDailyMinutes)} daily average`}
+                ? `${formatMinutesHuman(statsSummary.weekly.totalMinutes)} total`
+                : `${formatMinutesHuman(statsSummary.monthly.totalMinutes)} total • ${formatMinutesHuman(statsSummary.monthly.avgDailyMinutes)} / day`}
             </p>
           </div>
           <span className="badge badge-lavender">
@@ -164,9 +160,9 @@ export default function Analytics() {
             <span className="empty-state-icon">
               <BarChart3 size={22} />
             </span>
-            <h3>No focus data for this period</h3>
+            <h3>Abhi kuch nahi hai</h3>
             <p>
-              Complete a Pomodoro focus session from the dashboard and your real progress chart will appear here.
+              Ek session khatam karo, yahan aa jayega.
             </p>
           </div>
         )}
@@ -176,8 +172,8 @@ export default function Analytics() {
       <section className="analytics-grid">
         <div className="card">
           <div className="section-heading">
-            <h2 className="section-title">Today&apos;s progress</h2>
-            <span className="badge badge-mint">{dailyGoalPct}% of goal</span>
+            <h2 className="section-title">Aaj ka</h2>
+            <span className="badge badge-mint">{dailyGoalPct}%</span>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div>
@@ -217,7 +213,7 @@ export default function Analytics() {
 
             {!hasAnyData && (
               <p className="field-hint">
-                Start your first focus block to track daily goal completion together.
+                Pehla session shuru karo.
               </p>
             )}
           </div>
@@ -228,7 +224,7 @@ export default function Analytics() {
           <div className="section-heading">
             <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <Award size={16} color="#5D92C1" />
-              <span>Shared milestones</span>
+              <span>Milestones</span>
             </h2>
             <span className="badge badge-muted">
               {milestones.filter((m) => m.unlocked).length} / {milestones.length} unlocked

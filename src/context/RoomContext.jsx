@@ -138,8 +138,8 @@ export function RoomProvider({ children }) {
 
         if (event.type === 'partner_started') {
           notify({
-            title: `${event.displayName || 'Your partner'} started focusing`,
-            description: event.duration ? `${event.duration} minute session` : 'Focus session in progress',
+            title: `${event.displayName || 'Partner'} padhne baith gaye`,
+            description: event.duration ? `${event.duration} min` : '',
             tone: 'pink',
             sound: 'partner',
             browser: true,
@@ -148,8 +148,8 @@ export function RoomProvider({ children }) {
           });
         } else if (event.type === 'partner_completed') {
           notify({
-            title: `${event.displayName || 'Your partner'} completed a session`,
-            description: event.duration ? `+${event.duration} minutes added to your shared progress.` : '',
+            title: `${event.displayName || 'Partner'} ka session ho gaya`,
+            description: event.duration ? `+${event.duration} min` : '',
             tone: 'mint',
             sound: 'partner',
             browser: true,
@@ -159,8 +159,8 @@ export function RoomProvider({ children }) {
           refreshDailyStats();
         } else if (event.type === 'partner_joined_shared') {
           notify({
-            title: `${event.displayName || 'Your partner'} joined the shared timer`,
-            description: 'Studying together in parallel.',
+            title: `${event.displayName || 'Partner'} saath mein aa gaye`,
+            description: '',
             tone: 'lavender',
             sound: 'partner',
             soundEnabled,
@@ -168,8 +168,8 @@ export function RoomProvider({ children }) {
           });
         } else if (event.type === 'daily_goal') {
           notify({
-            title: 'Daily focus goal achieved',
-            description: event.message || 'You both made today count.',
+            title: 'Aaj ka goal ho gaya!',
+            description: event.message || '',
             tone: 'mint',
             sound: 'goal',
             browser: true,

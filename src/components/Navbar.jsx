@@ -5,10 +5,10 @@ import Avatar from './Avatar';
 import { useAuth } from '../hooks/useAuth';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Focus', end: true },
-  { to: '/analytics', label: 'Analytics' },
+  { to: '/', label: 'Padho', end: true },
+  { to: '/analytics', label: 'Stats' },
   { to: '/history', label: 'History' },
-  { to: '/profile', label: 'Profile' },
+  { to: '/profile', label: 'Me' },
 ];
 
 export default function Navbar() {
@@ -22,12 +22,12 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <Link to="/" className="brand-mark" aria-label="Parallel home">
+        <Link to="/" className="brand-mark" aria-label="dumbStudy home">
           <span className="brand-bars" aria-hidden="true">
             <span />
             <span />
           </span>
-          <span>Parallel</span>
+          <span>dumbStudy</span>
         </Link>
 
         <nav className="nav-links" aria-label="Main navigation">

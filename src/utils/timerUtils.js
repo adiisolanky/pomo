@@ -6,22 +6,22 @@ export const TIMER_TYPES = {
 
 export const TIMER_TYPE_META = {
   focus: {
-    label: 'Focus',
-    shortLabel: 'Focus',
+    label: 'Padho',
+    shortLabel: 'Padho',
     color: '#5D92C1',
     bgSoft: '#E6F0F9',
     presenceStatus: 'focusing',
   },
   shortBreak: {
-    label: 'Short Break',
-    shortLabel: 'Short',
+    label: 'Break',
+    shortLabel: 'Break',
     color: '#8CB8DA',
     bgSoft: '#EEF5FC',
     presenceStatus: 'break',
   },
   longBreak: {
-    label: 'Long Break',
-    shortLabel: 'Long',
+    label: 'Lamba Break',
+    shortLabel: 'Lamba',
     color: '#6BA69D',
     bgSoft: '#E6F2F0',
     presenceStatus: 'break',

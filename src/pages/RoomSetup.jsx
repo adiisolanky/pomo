@@ -64,7 +64,7 @@ export default function RoomSetup() {
               <span />
               <span />
             </span>
-            <span>Parallel</span>
+            <span>dumbStudy</span>
           </span>
           <button
             type="button"
@@ -73,18 +73,13 @@ export default function RoomSetup() {
             title="Sign out"
           >
             <LogOut size={14} />
-            <span>Sign out</span>
+            <span>Bahar</span>
           </button>
         </div>
 
-        <h1 className="auth-title">
-          {mode === 'created' ? 'Your private room is ready' : `Welcome, ${profile?.displayName || user?.email?.split('@')[0] || 'there'}`}
+        <h1 className="auth-title" style={{ marginBottom: 20 }}>
+          {mode === 'created' ? 'Room ban gaya' : `Hey ${profile?.displayName || user?.email?.split('@')[0] || ''}`}
         </h1>
-        <p className="auth-subtitle">
-          {mode === 'created'
-            ? 'Share this one-time room code with your study partner. Maximum 2 members.'
-            : 'Start a private two-person study room or join one with an invitation code.'}
-        </p>
 
         {error && <div className="alert alert-error" style={{ marginBottom: 16 }}>{error}</div>}
 
@@ -99,10 +94,8 @@ export default function RoomSetup() {
               <span className="stat-icon">
                 <Plus size={16} />
               </span>
-              <span style={{ fontSize: 15.5, fontWeight: 600 }}>Create a room</span>
-              <span className="field-hint">
-                Generate a private invite code for you and one partner.
-              </span>
+              <span style={{ fontSize: 15, fontWeight: 600 }}>Naya room</span>
+              <span className="field-hint">Code banao aur bhejo.</span>
             </button>
 
             <button
@@ -117,10 +110,8 @@ export default function RoomSetup() {
               <span className="stat-icon pink">
                 <KeyRound size={16} />
               </span>
-              <span style={{ fontSize: 15.5, fontWeight: 600 }}>Join with code</span>
-              <span className="field-hint">
-                Enter the 6-character code your partner shared with you.
-              </span>
+              <span style={{ fontSize: 15, fontWeight: 600 }}>Code se jodo</span>
+              <span className="field-hint">Partner ka code daalo.</span>
             </button>
           </div>
         )}
@@ -128,7 +119,7 @@ export default function RoomSetup() {
         {mode === 'join' && (
           <form onSubmit={handleJoin} className="auth-form">
             <label className="field">
-              <span className="field-label">Invitation code</span>
+              <span className="field-label">Room code</span>
               <input
                 type="text"
                 className="input input-code"
@@ -153,7 +144,7 @@ export default function RoomSetup() {
                 Back
               </button>
               <button type="submit" className="btn btn-pink btn-lg" style={{ flex: 1 }} disabled={busy}>
-                <span>{busy ? 'Joining…' : 'Join room'}</span>
+                <span>{busy ? 'Ruko…' : 'Jodo'}</span>
                 <ArrowRight size={16} />
               </button>
             </div>
@@ -168,7 +159,7 @@ export default function RoomSetup() {
               </span>
               <button type="button" className="btn btn-secondary btn-sm" onClick={handleCopy}>
                 {copied ? <Check size={14} /> : <Copy size={14} />}
-                <span>{copied ? 'Copied' : 'Copy'}</span>
+                <span>{copied ? 'Copy ho gaya' : 'Copy'}</span>
               </button>
             </div>
 
@@ -177,7 +168,7 @@ export default function RoomSetup() {
               className="btn btn-primary btn-lg btn-full"
               onClick={() => navigate('/')}
             >
-              <span>Enter study room</span>
+              <span>Andar chalo</span>
               <ArrowRight size={16} />
             </button>
           </div>

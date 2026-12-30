@@ -60,23 +60,22 @@ export default function Signup() {
               <span />
               <span />
             </span>
-            <span>Parallel</span>
+            <span>dumbStudy</span>
           </span>
         </div>
 
-        <h1 className="auth-title">Create your account</h1>
-        <p className="auth-subtitle">A calm, private study room designed for two.</p>
+        <h1 className="auth-title" style={{ marginBottom: 22 }}>Account banao</h1>
 
         <form className="auth-form" onSubmit={handleSubmit}>
           {error && <div className="alert alert-error">{error}</div>}
           {confirmMessage && <div className="alert alert-success">{confirmMessage}</div>}
 
           <label className="field">
-            <span className="field-label">Display name</span>
+            <span className="field-label">Naam</span>
             <input
               type="text"
               className="input"
-              placeholder="How your partner sees you"
+              placeholder="Tumhara naam"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
               maxLength={40}
@@ -129,12 +128,12 @@ export default function Signup() {
             ) : (
               <UserPlus size={16} />
             )}
-            <span>{submitting ? 'Creating account…' : 'Create account'}</span>
+            <span>{submitting ? 'Ban raha hai…' : 'Bana do'}</span>
           </button>
         </form>
 
         <div className="auth-footer">
-          Already have an account?{' '}
+          Pehle se account hai?{' '}
           <Link to="/login" className="auth-link">
             Sign in
           </Link>

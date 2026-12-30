@@ -14,7 +14,7 @@ import Analytics from './pages/Analytics';
 import History from './pages/History';
 import Profile from './pages/Profile';
 
-function LoadingScreen({ label = 'Loading Parallel…' }) {
+function LoadingScreen({ label = 'Ruko zara…' }) {
   return (
     <div className="loading-screen">
       <div className="spinner" />
@@ -44,7 +44,7 @@ function AppLayout() {
   if (loading) return <LoadingScreen />;
   if (!user) return <Navigate to="/login" replace />;
   if (!profile?.roomId) return <Navigate to="/room-setup" replace />;
-  if (roomLoading) return <LoadingScreen label="Entering your study room…" />;
+  if (roomLoading) return <LoadingScreen label="Room khul raha hai…" />;
 
   return (
     <div className="app-shell">

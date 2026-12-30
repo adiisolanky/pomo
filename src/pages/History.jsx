@@ -17,10 +17,10 @@ import {
 import { TIMER_TYPE_META } from '../utils/timerUtils';
 
 const FILTERS = [
-  { id: 'today', label: 'Today' },
-  { id: 'week', label: 'This week' },
-  { id: 'month', label: 'This month' },
-  { id: 'all', label: 'All time' },
+  { id: 'today', label: 'Aaj' },
+  { id: 'week', label: 'Is hafte' },
+  { id: 'month', label: 'Is mahine' },
+  { id: 'all', label: 'Sab' },
 ];
 
 export default function History() {
@@ -95,11 +95,7 @@ export default function History() {
     <main className="page-container">
       <div className="page-header">
         <div>
-          <div className="page-eyebrow">Session log</div>
           <h1 className="page-title">History</h1>
-          <p className="page-subtitle">
-            Chronological record of focus blocks and breaks across your private room.
-          </p>
         </div>
 
         <div className="segmented" role="tablist" aria-label="Filter sessions">
@@ -120,23 +116,21 @@ export default function History() {
 
       <section className="history-summary-grid" aria-label="Filtered study totals">
         <StatCard
-          label="Combined focus"
+          label="Total"
           value={formatMinutesHuman(summary.combinedMinutes)}
-          subtitle={`${summary.completedCount} completed focus session${summary.completedCount === 1 ? '' : 's'}`}
+          subtitle={`${summary.completedCount} sessions`}
           icon={Users}
           tone="lavender"
         />
         <StatCard
-          label={currentMember?.displayName || 'Your focus'}
+          label={currentMember?.displayName || 'Tum'}
           value={formatMinutesHuman(summary.myFocusMinutes)}
-          subtitle="Your completed focus time"
           icon={User}
           tone="mint"
         />
         <StatCard
-          label={partnerMember?.displayName || 'Partner focus'}
+          label={partnerMember?.displayName || 'Partner'}
           value={partnerMember ? formatMinutesHuman(summary.partnerFocusMinutes) : '—'}
-          subtitle={partnerMember ? "Partner's completed focus time" : 'Invite a partner to compare'}
           icon={Clock}
           tone="pink"
         />
@@ -151,17 +145,15 @@ export default function History() {
       {loading ? (
         <div className="card empty-state">
           <span className="spinner" />
-          <p>Loading study sessions…</p>
+          <p>Load ho raha hai…</p>
         </div>
       ) : grouped.length === 0 ? (
         <div className="card empty-state">
           <span className="empty-state-icon">
             <HistoryIcon size={22} />
           </span>
-          <h3>No sessions recorded yet</h3>
-          <p>
-            No completed or skipped sessions found for this timeframe. Start a timer on the dashboard to begin building your history.
-          </p>
+          <h3>Abhi khali hai</h3>
+          <p>Padho tab se session shuru karo.</p>
         </div>
       ) : (
         <div className="history-list">

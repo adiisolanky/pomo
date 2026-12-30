@@ -9,9 +9,9 @@ import { useTimer } from '../hooks/useTimer';
 import { useNotification } from '../context/NotificationContext';
 
 const STATUS_LABELS = {
-  focusing: 'focusing',
-  break: 'on break',
-  idle: 'here',
+  focusing: 'padhai pe',
+  break: 'break pe',
+  idle: 'idhar hai',
   offline: 'offline',
 };
 
@@ -61,7 +61,7 @@ export default function Dashboard() {
     });
     timer.applySettingsUpdate(values);
     notify({
-      title: 'Saved',
+      title: 'Save ho gaya',
       description: `${values.focusMinutes} / ${values.shortBreakMinutes} / ${values.longBreakMinutes} min`,
       tone: 'lavender',
     });
@@ -112,7 +112,7 @@ export default function Dashboard() {
           room?.inviteCode && (
             <button type="button" className="home-invite-btn" onClick={handleCopyInvite}>
               {copied ? <Check size={12} /> : <Copy size={12} />}
-              <span className="mono">{copied ? 'Copied' : room.inviteCode}</span>
+              <span className="mono">{copied ? 'Copy ho gaya' : room.inviteCode}</span>
             </button>
           )
         )}

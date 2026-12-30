@@ -10,7 +10,7 @@ export default function SetupRequired() {
             <span />
             <span />
           </span>
-          <span>Parallel</span>
+          <span>dumbStudy</span>
         </div>
 
         <div className="alert alert-info" style={{ marginBottom: 18 }}>
@@ -18,9 +18,7 @@ export default function SetupRequired() {
           <div>
             <strong>Supabase configuration required</strong>
             <div style={{ marginTop: 3 }}>
-              Parallel is a real-time multi-user app backed by Supabase Auth, PostgreSQL (with Row
-              Level Security), and Supabase Realtime. Add your free-tier project credentials to
-              enable sign-in, private rooms, synced timers, and the shared drawing board.
+              dumbStudy uses Supabase Auth, PostgreSQL, and Realtime. Add your project keys to get started.
             </div>
           </div>
         </div>

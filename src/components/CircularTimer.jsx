@@ -102,12 +102,12 @@ export default function CircularTimer({
           {isRunning ? (
             <>
               <Pause size={16} fill="currentColor" />
-              <span>Pause</span>
+              <span>Ruko</span>
             </>
           ) : (
             <>
               <Play size={16} fill="currentColor" />
-              <span>{isPaused ? 'Resume' : 'Start'}</span>
+              <span>{isPaused ? 'Phir shuru' : 'Shuru'}</span>
             </>
           )}
         </button>
@@ -134,9 +134,9 @@ export default function CircularTimer({
           <span>
             {timerMode === 'shared'
               ? participantCount > 1
-                ? `Shared (${participantCount})`
-                : 'Shared'
-              : 'Solo'}
+                ? `Saath (${participantCount})`
+                : 'Saath mein'
+              : 'Akela'}
           </span>
         </button>
 

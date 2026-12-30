@@ -1,10 +1,10 @@
 import { getLocalDateKey, getLastNDaysKeys, shiftDateKey } from './dateUtils';
 
 export const SHARED_MILESTONES = [
-  { id: '10h', hours: 10, title: 'First 10 hours', description: 'Building the rhythm together.' },
-  { id: '25h', hours: 25, title: '25 hours together', description: 'A quarter-century of shared focus.' },
-  { id: '50h', hours: 50, title: '50 hours together', description: 'Steady, consistent, unstoppable.' },
-  { id: '100h', hours: 100, title: '100 hours together', description: 'Century club — deep work partners.' },
+  { id: '10h', hours: 10, title: '10 ghante', description: 'Shuruat ho gayi.' },
+  { id: '25h', hours: 25, title: '25 ghante', description: 'Chalte raho.' },
+  { id: '50h', hours: 50, title: '50 ghante', description: 'Kaafi sahi.' },
+  { id: '100h', hours: 100, title: '100 ghante', description: 'Bade log.' },
 ];
 
 /**

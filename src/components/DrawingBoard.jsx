@@ -363,7 +363,7 @@ export default function DrawingBoard() {
         aria-label="Open shared drawing board"
       >
         <PenTool size={14} />
-        <span>Board</span>
+        <span>Likho</span>
         {hasUnread && <span className="board-fab-dot" aria-label="New strokes from partner" />}
       </button>
     );
@@ -377,7 +377,7 @@ export default function DrawingBoard() {
       <div className="board-header">
         <div className="board-title-group">
           <PenTool size={14} color="#5D92C1" />
-          <span>Board</span>
+          <span>Likho</span>
           <span className="badge badge-muted">{realtimeReady ? 'Live' : 'Connecting'}</span>
         </div>
 
@@ -417,7 +417,7 @@ export default function DrawingBoard() {
           onPointerLeave={finishStroke}
         />
         {strokeCount === 0 && (
-          <div className="board-empty-hint">Sketch notes, diagrams, or encouragement together</div>
+          <div className="board-empty-hint">yahan kuch bhi likho</div>
         )}
       </div>
 

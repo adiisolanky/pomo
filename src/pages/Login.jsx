@@ -63,12 +63,11 @@ export default function Login() {
               <span />
               <span />
             </span>
-            <span>Parallel</span>
+            <span>dumbStudy</span>
           </span>
         </div>
 
-        <h1 className="auth-title">Welcome back</h1>
-        <p className="auth-subtitle">Sign in to rejoin your private study space.</p>
+        <h1 className="auth-title" style={{ marginBottom: 22 }}>Aao wapas</h1>
 
         <form className="auth-form" onSubmit={handleSubmit}>
           {error && <div className="alert alert-error">{error}</div>}
@@ -99,7 +98,7 @@ export default function Login() {
                   setForgotOpen(true);
                 }}
               >
-                Forgot password?
+                Password bhool gaye?
               </button>
             </div>
             <input
@@ -119,14 +118,14 @@ export default function Login() {
             ) : (
               <LogIn size={16} />
             )}
-            <span>{submitting ? 'Signing in…' : 'Sign in'}</span>
+            <span>{submitting ? 'Ruko…' : 'Andar aao'}</span>
           </button>
         </form>
 
         <div className="auth-footer">
-          New to Parallel?{' '}
+          Naye ho?{' '}
           <Link to="/signup" className="auth-link">
-            Create an account
+            Account banao
           </Link>
         </div>
       </div>
@@ -134,7 +133,7 @@ export default function Login() {
       <Modal
         open={forgotOpen}
         onClose={() => setForgotOpen(false)}
-        title="Reset password"
+        title="Password reset"
         footer={
           <>
             <button type="button" className="btn btn-secondary" onClick={() => setForgotOpen(false)}>
@@ -142,14 +141,14 @@ export default function Login() {
             </button>
             <button type="submit" form="forgot-form" className="btn btn-primary" disabled={resetBusy}>
               <Mail size={15} />
-              <span>{resetBusy ? 'Sending…' : 'Send reset link'}</span>
+              <span>{resetBusy ? 'Bhej rahe…' : 'Link bhejo'}</span>
             </button>
           </>
         }
       >
         <form id="forgot-form" onSubmit={handleForgotSubmit} className="auth-form">
           <p className="field-hint">
-            Enter the email linked to your Parallel account and we&apos;ll send a reset link.
+            Apna email daalo, reset link bhej denge.
           </p>
           {resetStatus.message && (
             <div className={`alert ${resetStatus.type === 'success' ? 'alert-success' : 'alert-error'}`}>

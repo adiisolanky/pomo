@@ -72,8 +72,8 @@ export function formatDateTime(ms) {
 export function formatRelativeDateHeader(dateKey) {
   const today = getLocalDateKey();
   const yesterday = shiftDateKey(today, -1);
-  if (dateKey === today) return 'Today';
-  if (dateKey === yesterday) return 'Yesterday';
+  if (dateKey === today) return 'Aaj';
+  if (dateKey === yesterday) return 'Kal';
   return parseDateKey(dateKey).toLocaleDateString(undefined, {
     weekday: 'long',
     month: 'short',
