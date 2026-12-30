@@ -9,12 +9,12 @@ function assertDb() {
 }
 
 export const AVATAR_PALETTE = [
-  '#B8A5FF', // lavender
-  '#F4B8CC', // pastel pink
-  '#9EE6C8', // soft mint
-  '#9AC7FF', // soft sky
-  '#F5CE8F', // warm amber
-  '#CFA7F7', // lilac
+  '#B8D4EA', // powder blue
+  '#9EC3E2', // soft sky
+  '#B7DAE0', // mist teal
+  '#C5D5EA', // pale periwinkle
+  '#D4E2EE', // ice slate
+  '#D8E8E4', // pale sage
 ];
 
 export function pickAvatarColor(seed = '') {

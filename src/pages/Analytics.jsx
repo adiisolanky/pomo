@@ -227,7 +227,7 @@ export default function Analytics() {
         <div className="card">
           <div className="section-heading">
             <h2 className="section-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Award size={16} color="#B8A5FF" />
+              <Award size={16} color="#5D92C1" />
               <span>Shared milestones</span>
             </h2>
             <span className="badge badge-muted">

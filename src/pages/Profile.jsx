@@ -333,7 +333,7 @@ export default function Profile() {
             <div className="toggle-row">
               <div>
                 <div style={{ fontSize: 13.5, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 7 }}>
-                  <Volume2 size={15} color="#B8A5FF" />
+                  <Volume2 size={15} color="#5D92C1" />
                   <span>Notification sounds</span>
                 </div>
                 <div className="field-hint">Play a soft chime when sessions finish or your partner joins.</div>
@@ -356,7 +356,7 @@ export default function Profile() {
             <div className="toggle-row">
               <div>
                 <div style={{ fontSize: 13.5, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 7 }}>
-                  <Bell size={15} color="#F4B8CC" />
+                  <Bell size={15} color="#5D92C1" />
                   <span>Browser notifications</span>
                 </div>
                 <div className="field-hint">Show desktop alerts only after granting browser permission.</div>

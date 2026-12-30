@@ -35,26 +35,26 @@ const BASE_OPTIONS = {
       position: 'top',
       align: 'end',
       labels: {
-        color: '#B0ADBF',
-        boxWidth: 10,
-        boxHeight: 10,
+        color: '#5A6F82',
+        boxWidth: 9,
+        boxHeight: 9,
         usePointStyle: true,
         pointStyle: 'circle',
-        padding: 16,
+        padding: 14,
         font: {
-          family: 'Inter, sans-serif',
+          family: 'DM Sans, sans-serif',
           size: 12,
         },
       },
     },
     tooltip: {
-      backgroundColor: '#1C1C26',
-      borderColor: 'rgba(244, 241, 248, 0.14)',
+      backgroundColor: '#FFFFFF',
+      borderColor: '#D1E0EE',
       borderWidth: 1,
-      titleColor: '#F4F1F8',
-      bodyColor: '#B0ADBF',
-      padding: 12,
-      cornerRadius: 10,
+      titleColor: '#203040',
+      bodyColor: '#5A6F82',
+      padding: 11,
+      cornerRadius: 8,
       callbacks: {
         label(ctx) {
           const val = Number(ctx.raw || 0);
@@ -65,36 +65,22 @@ const BASE_OPTIONS = {
   },
   scales: {
     x: {
-      grid: {
-        display: false,
-      },
-      border: {
-        color: 'rgba(244, 241, 248, 0.08)',
-      },
+      grid: { display: false },
+      border: { color: '#E1EBF4' },
       ticks: {
-        color: '#7F7C91',
-        font: {
-          family: 'Inter, sans-serif',
-          size: 11.5,
-        },
+        color: '#8A9DB0',
+        font: { family: 'DM Sans, sans-serif', size: 11.5 },
         maxRotation: 0,
         autoSkipPadding: 14,
       },
     },
     y: {
       beginAtZero: true,
-      grid: {
-        color: 'rgba(244, 241, 248, 0.06)',
-      },
-      border: {
-        display: false,
-      },
+      grid: { color: '#EEF4FA' },
+      border: { display: false },
       ticks: {
-        color: '#7F7C91',
-        font: {
-          family: 'Inter, sans-serif',
-          size: 11.5,
-        },
+        color: '#8A9DB0',
+        font: { family: 'DM Sans, sans-serif', size: 11.5 },
         callback(value) {
           return `${value}h`;
         },
@@ -118,43 +104,37 @@ export default function ProgressChart({
       {
         label: userName,
         data: toHours(series?.userMinutes),
-        backgroundColor: '#B8A5FF',
-        borderRadius: 7,
-        maxBarThickness: 28,
+        backgroundColor: '#6B9DC8',
+        borderRadius: 6,
+        maxBarThickness: 26,
       },
     ];
     if (hasPartner) {
       datasets.push({
         label: partnerName,
         data: toHours(series?.partnerMinutes),
-        backgroundColor: '#F4B8CC',
-        borderRadius: 7,
-        maxBarThickness: 28,
+        backgroundColor: '#B5D2EA',
+        borderRadius: 6,
+        maxBarThickness: 26,
       });
     }
 
-    const data = {
-      labels: keys.map((k) => formatShortDay(k)),
-      datasets,
-    };
-
     return (
       <div className="chart-wrapper">
-        <Bar data={data} options={BASE_OPTIONS} />
+        <Bar data={{ labels: keys.map((k) => formatShortDay(k)), datasets }} options={BASE_OPTIONS} />
       </div>
     );
   }
 
-  // Monthly line chart
   const datasets = [
     {
       label: hasPartner ? 'Combined' : userName,
       data: toHours(hasPartner ? series?.combinedMinutes : series?.userMinutes),
-      borderColor: '#B8A5FF',
-      backgroundColor: 'rgba(184, 165, 255, 0.14)',
+      borderColor: '#5D92C1',
+      backgroundColor: 'rgba(93, 146, 193, 0.12)',
       fill: true,
       tension: 0.35,
-      pointRadius: 2.5,
+      pointRadius: 2,
       pointHoverRadius: 5,
       borderWidth: 2,
     },
@@ -165,7 +145,7 @@ export default function ProgressChart({
       {
         label: userName,
         data: toHours(series?.userMinutes),
-        borderColor: 'rgba(184, 165, 255, 0.55)',
+        borderColor: '#9AC0DF',
         borderDash: [4, 4],
         fill: false,
         tension: 0.35,
@@ -176,25 +156,19 @@ export default function ProgressChart({
       {
         label: partnerName,
         data: toHours(series?.partnerMinutes),
-        borderColor: '#F4B8CC',
-        backgroundColor: 'rgba(244, 184, 204, 0.08)',
+        borderColor: '#6BA69D',
         fill: false,
         tension: 0.35,
         pointRadius: 2,
         pointHoverRadius: 5,
-        borderWidth: 2,
+        borderWidth: 1.8,
       }
     );
   }
 
-  const data = {
-    labels: keys.map((k) => formatMonthDay(k)),
-    datasets,
-  };
-
   return (
     <div className="chart-wrapper">
-      <Line data={data} options={BASE_OPTIONS} />
+      <Line data={{ labels: keys.map((k) => formatMonthDay(k)), datasets }} options={BASE_OPTIONS} />
     </div>
   );
 }

@@ -26,7 +26,7 @@ export default function SetupRequired() {
         </div>
 
         <h2 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <KeyRound size={16} color="#B8A5FF" />
+          <KeyRound size={16} color="#5D92C1" />
           Missing environment variables
         </h2>
         <p className="field-hint" style={{ marginBottom: 12 }}>

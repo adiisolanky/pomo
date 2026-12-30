@@ -28,7 +28,7 @@ create table if not exists public.profiles (
   display_name text not null default 'Student',
   email text not null default '',
   photo_url text not null default '',
-  avatar_color text not null default '#B8A5FF',
+  avatar_color text not null default '#B8D4EA',
   room_id uuid references public.rooms(id) on delete set null,
   daily_goal_minutes integer not null default 180 check (daily_goal_minutes between 15 and 960),
   focus_minutes integer not null default 50 check (focus_minutes between 1 and 180),
@@ -138,7 +138,7 @@ language plpgsql
 immutable
 as $$
 declare
-  palette text[] := array['#B8A5FF', '#F4B8CC', '#9EE6C8', '#9AC7FF', '#F5CE8F', '#CFA7F7'];
+  palette text[] := array['#B8D4EA', '#9EC3E2', '#B7DAE0', '#C5D5EA', '#D4E2EE', '#D8E8E4'];
   idx integer;
 begin
   idx := (abs(hashtext(coalesce(seed, ''))) % array_length(palette, 1)) + 1;
@@ -267,6 +267,12 @@ create policy "board_strokes_select_member"
 drop policy if exists "board_strokes_insert_member" on public.board_strokes;
 create policy "board_strokes_insert_member"
   on public.board_strokes for insert
+  with check (public.is_room_member(room_id) and uid = auth.uid());
+
+drop policy if exists "board_strokes_update_member" on public.board_strokes;
+create policy "board_strokes_update_member"
+  on public.board_strokes for update
+  using (public.is_room_member(room_id) and uid = auth.uid())
   with check (public.is_room_member(room_id) and uid = auth.uid());
 
 drop policy if exists "board_strokes_delete_member" on public.board_strokes;
@@ -523,7 +529,18 @@ begin
 end;
 $$;
 
+-- Base table grants for signed-in users (RLS policies enforce strict 2-person room privacy)
+grant usage on schema public to authenticated;
+grant select, insert, update on table public.profiles to authenticated;
+grant select, update on table public.rooms to authenticated;
+grant select on table public.room_members to authenticated;
+grant select on table public.sessions to authenticated;
+grant select on table public.daily_stats to authenticated;
+grant select, insert, update, delete on table public.board_strokes to authenticated;
+
 -- Restrict RPC execution to signed-in users
+grant execute on function public.is_room_member(uuid) to authenticated;
+grant execute on function public.shares_room_with(uuid) to authenticated;
 grant execute on function public.create_private_room() to authenticated;
 grant execute on function public.join_private_room(text) to authenticated;
 grant execute on function public.leave_private_room(uuid) to authenticated;

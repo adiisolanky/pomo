@@ -207,7 +207,7 @@ export function RoomProvider({ children }) {
       displayName: profile?.displayName || user.displayName || 'You',
       email: profile?.email || user.email || '',
       photoURL: profile?.photoURL || '',
-      avatarColor: profile?.avatarColor || '#B8A5FF',
+      avatarColor: profile?.avatarColor || '#B8D4EA',
     };
   }, [user, profile]);
 

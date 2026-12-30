@@ -5,7 +5,7 @@ export function getInitials(name = '') {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-export default function Avatar({ name, photoURL, color = '#B8A5FF', size = 'md' }) {
+export default function Avatar({ name, photoURL, color = '#B8D4EA', size = 'md' }) {
   return (
     <span
       className={`avatar avatar-${size}`}

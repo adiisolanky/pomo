@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { LayoutDashboard, BarChart3, History, User, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import Avatar from './Avatar';
 import { useAuth } from '../hooks/useAuth';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/analytics', label: 'Analytics', icon: BarChart3 },
-  { to: '/history', label: 'History', icon: History },
-  { to: '/profile', label: 'Profile', icon: User },
+  { to: '/', label: 'Focus', end: true },
+  { to: '/analytics', label: 'Analytics' },
+  { to: '/history', label: 'History' },
+  { to: '/profile', label: 'Profile' },
 ];
 
 export default function Navbar() {
@@ -17,7 +17,7 @@ export default function Navbar() {
 
   const displayName = profile?.displayName || user?.displayName || 'Account';
   const photoURL = profile?.photoURL || user?.photoURL || '';
-  const avatarColor = profile?.avatarColor || '#B8A5FF';
+  const avatarColor = profile?.avatarColor || '#B8D4EA';
 
   return (
     <header className="navbar">
@@ -31,15 +31,14 @@ export default function Navbar() {
         </Link>
 
         <nav className="nav-links" aria-label="Main navigation">
-          {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+          {NAV_ITEMS.map(({ to, label, end }) => (
             <NavLink
               key={to}
               to={to}
               end={end}
               className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
             >
-              <Icon size={15} />
-              <span>{label}</span>
+              {label}
             </NavLink>
           ))}
         </nav>
@@ -47,14 +46,13 @@ export default function Navbar() {
         <div className="nav-right">
           <Link to="/profile" className="nav-avatar-btn" aria-label="Open profile">
             <Avatar name={displayName} photoURL={photoURL} color={avatarColor} size="sm" />
-            <span className="nav-avatar-name">{displayName}</span>
           </Link>
 
           <button
             type="button"
             className="mobile-menu-toggle"
             onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -66,7 +64,7 @@ export default function Navbar() {
         className={`mobile-nav-drawer ${menuOpen ? 'open' : ''}`}
         aria-label="Mobile navigation"
       >
-        {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+        {NAV_ITEMS.map(({ to, label, end }) => (
           <NavLink
             key={to}
             to={to}
@@ -74,8 +72,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen(false)}
             className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
           >
-            <Icon size={16} />
-            <span>{label}</span>
+            {label}
           </NavLink>
         ))}
       </nav>

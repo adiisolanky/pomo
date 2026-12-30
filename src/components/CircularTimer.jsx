@@ -1,9 +1,8 @@
-import { Play, Pause, RotateCcw, SkipForward, SlidersHorizontal, Users, User } from 'lucide-react';
-import Avatar from './Avatar';
+import { Play, Pause, RotateCcw, SkipForward, SlidersHorizontal, Users } from 'lucide-react';
 import { TIMER_TYPES, TIMER_TYPE_META, formatCountdown } from '../utils/timerUtils';
 
-const RING_SIZE = 300;
-const STROKE_WIDTH = 10;
+const RING_SIZE = 288;
+const STROKE_WIDTH = 6;
 const RADIUS = (RING_SIZE - STROKE_WIDTH) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
@@ -26,56 +25,15 @@ export default function CircularTimer({
   const meta = TIMER_TYPE_META[state.sessionType] || TIMER_TYPE_META.focus;
   const dashOffset = CIRCUMFERENCE * (1 - progressRatio);
   const completedInCycle = (state.completedCount || 0) % 4;
-  const filledDots = completedInCycle === 0 && (state.completedCount || 0) > 0 && state.sessionType === TIMER_TYPES.LONG_BREAK
-    ? 4
-    : completedInCycle;
+  const filledDots =
+    completedInCycle === 0 && (state.completedCount || 0) > 0 && state.sessionType === TIMER_TYPES.LONG_BREAK
+      ? 4
+      : completedInCycle;
 
-  const participantList = Object.entries(sharedParticipants || {});
-
-  const toneClass =
-    state.sessionType === TIMER_TYPES.SHORT_BREAK
-      ? 'pink'
-      : state.sessionType === TIMER_TYPES.LONG_BREAK
-      ? 'mint'
-      : '';
+  const participantCount = Object.keys(sharedParticipants || {}).length;
 
   return (
-    <section className="timer-card" aria-label="Pomodoro timer">
-      <div className="timer-top-bar">
-        <div className="segmented" role="tablist" aria-label="Timer sync mode">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={timerMode === 'independent'}
-            className={`segmented-btn ${timerMode === 'independent' ? 'active' : ''}`}
-            onClick={() => onSwitchMode('independent')}
-          >
-            <User size={13} />
-            <span>Independent</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={timerMode === 'shared'}
-            className={`segmented-btn ${timerMode === 'shared' ? 'active' : ''}`}
-            onClick={() => onSwitchMode('shared')}
-          >
-            <Users size={13} />
-            <span>Shared</span>
-          </button>
-        </div>
-
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm"
-          onClick={onOpenSettings}
-          aria-label="Timer settings"
-        >
-          <SlidersHorizontal size={14} />
-          <span>Customize</span>
-        </button>
-      </div>
-
+    <section className="timer-stage" aria-label="Pomodoro timer">
       <div className="timer-mode-tabs" role="tablist" aria-label="Session type">
         {[TIMER_TYPES.FOCUS, TIMER_TYPES.SHORT_BREAK, TIMER_TYPES.LONG_BREAK].map((type) => (
           <button
@@ -87,7 +45,7 @@ export default function CircularTimer({
             disabled={isRunning}
             onClick={() => onSelectType(type)}
           >
-            {TIMER_TYPE_META[type].label}
+            {TIMER_TYPE_META[type].shortLabel}
           </button>
         ))}
       </div>
@@ -114,30 +72,15 @@ export default function CircularTimer({
         </svg>
 
         <div className="timer-center">
-          <span className="timer-session-label" style={{ color: meta.color }}>
-            {meta.label}
-          </span>
           <div className="timer-digits" aria-live="off">
             {formatCountdown(remainingMs)}
           </div>
-          <div className="timer-subtext">
-            {timerMode === 'shared' ? 'Shared countdown' : isPaused ? 'Paused' : isRunning ? 'In progress' : 'Ready'}
+          <div className="pomodoro-dots" aria-label={`${state.completedCount || 0} completed sessions`}>
+            {[0, 1, 2, 3].map((idx) => (
+              <span key={idx} className={`pomo-dot ${idx < filledDots ? 'filled' : ''}`} />
+            ))}
           </div>
         </div>
-      </div>
-
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-        <div className="pomodoro-dots" aria-label={`${state.completedCount || 0} completed focus sessions`}>
-          {[0, 1, 2, 3].map((idx) => (
-            <span
-              key={idx}
-              className={`pomo-dot ${idx < filledDots ? `filled ${state.sessionType === TIMER_TYPES.SHORT_BREAK ? 'pink' : ''}` : ''}`}
-            />
-          ))}
-        </div>
-        <span className="field-hint tabular">
-          {state.completedCount || 0} completed session{(state.completedCount || 0) === 1 ? '' : 's'}
-        </span>
       </div>
 
       <div className="timer-controls">
@@ -145,25 +88,25 @@ export default function CircularTimer({
           type="button"
           className="timer-secondary-btn"
           onClick={onReset}
-          title="Reset timer"
+          title="Reset"
           aria-label="Reset timer"
         >
-          <RotateCcw size={17} />
+          <RotateCcw size={16} />
         </button>
 
         <button
           type="button"
-          className={`timer-primary-btn ${toneClass}`}
+          className="timer-primary-btn"
           onClick={isRunning ? onPause : onStartOrResume}
         >
           {isRunning ? (
             <>
-              <Pause size={18} fill="currentColor" />
+              <Pause size={16} fill="currentColor" />
               <span>Pause</span>
             </>
           ) : (
             <>
-              <Play size={18} fill="currentColor" />
+              <Play size={16} fill="currentColor" />
               <span>{isPaused ? 'Resume' : 'Start'}</span>
             </>
           )}
@@ -173,39 +116,40 @@ export default function CircularTimer({
           type="button"
           className="timer-secondary-btn"
           onClick={onSkip}
-          title="Skip to next session"
+          title="Skip"
           aria-label="Skip session"
         >
-          <SkipForward size={17} />
+          <SkipForward size={16} />
         </button>
       </div>
 
-      {timerMode === 'shared' && (
-        <div className="shared-participants-bar">
-          <div className="shared-avatars">
-            <Users size={14} color="#B8A5FF" />
-            <span>
-              {participantList.length > 0
-                ? `${participantList.length} in shared session`
-                : 'Start to sync with your partner'}
-            </span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            {participantList.map(([uid, info]) => (
-              <div key={uid} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Avatar
-                  name={info?.displayName || 'User'}
-                  color={info?.avatarColor || '#F4B8CC'}
-                  size="sm"
-                />
-                <span style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>
-                  {info?.displayName}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
+      <div className="timer-meta-row">
+        <button
+          type="button"
+          className={`timer-text-btn ${timerMode === 'shared' ? 'active' : ''}`}
+          onClick={() => onSwitchMode(timerMode === 'shared' ? 'independent' : 'shared')}
+          title="Toggle independent or shared countdown"
+        >
+          <Users size={13} />
+          <span>
+            {timerMode === 'shared'
+              ? participantCount > 1
+                ? `Shared (${participantCount})`
+                : 'Shared'
+              : 'Solo'}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="timer-text-btn"
+          onClick={onOpenSettings}
+          title="Customize timer durations"
+        >
+          <SlidersHorizontal size={13} />
+          <span>Settings</span>
+        </button>
+      </div>
     </section>
   );
 }

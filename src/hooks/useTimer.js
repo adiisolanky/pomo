@@ -321,7 +321,7 @@ export function useTimer() {
           ...(base.participants || {}),
           [user.uid]: {
             displayName: profile?.displayName || user.displayName || 'Student',
-            avatarColor: profile?.avatarColor || '#B8A5FF',
+            avatarColor: profile?.avatarColor || '#B8D4EA',
             joinedAt: Date.now(),
           },
         };
@@ -378,7 +378,7 @@ export function useTimer() {
           ? {
               [user.uid]: {
                 displayName: profile?.displayName || user.displayName || 'Student',
-                avatarColor: profile?.avatarColor || '#B8A5FF',
+                avatarColor: profile?.avatarColor || '#B8D4EA',
                 joinedAt: Date.now(),
               },
             }

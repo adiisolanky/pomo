@@ -8,22 +8,22 @@ export const TIMER_TYPE_META = {
   focus: {
     label: 'Focus',
     shortLabel: 'Focus',
-    color: '#B8A5FF',
-    bgSoft: 'rgba(184, 165, 255, 0.14)',
+    color: '#5D92C1',
+    bgSoft: '#E6F0F9',
     presenceStatus: 'focusing',
   },
   shortBreak: {
     label: 'Short Break',
     shortLabel: 'Short',
-    color: '#F4B8CC',
-    bgSoft: 'rgba(244, 184, 204, 0.14)',
+    color: '#8CB8DA',
+    bgSoft: '#EEF5FC',
     presenceStatus: 'break',
   },
   longBreak: {
     label: 'Long Break',
     shortLabel: 'Long',
-    color: '#9EE6C8',
-    bgSoft: 'rgba(158, 230, 200, 0.14)',
+    color: '#6BA69D',
+    bgSoft: '#E6F2F0',
     presenceStatus: 'break',
   },
 };

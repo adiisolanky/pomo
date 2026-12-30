@@ -86,9 +86,9 @@ export default function History() {
   }, [sessions]);
 
   const getMemberInfo = (uid) => {
-    if (uid === user?.uid) return currentMember || { displayName: 'You', avatarColor: '#B8A5FF' };
+    if (uid === user?.uid) return currentMember || { displayName: 'You', avatarColor: '#B8D4EA' };
     if (partnerMember?.uid === uid) return partnerMember;
-    return { displayName: 'Partner', avatarColor: '#F4B8CC' };
+    return { displayName: 'Partner', avatarColor: '#9EC3E2' };
   };
 
   return (

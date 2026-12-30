@@ -60,7 +60,7 @@ function MemberStatusRow({ member, entry, isYou, serverTimeOffset }) {
         <Avatar
           name={member?.displayName}
           photoURL={member?.photoURL}
-          color={member?.avatarColor || (isYou ? '#B8A5FF' : '#F4B8CC')}
+          color={member?.avatarColor || (isYou ? '#B8D4EA' : '#9EC3E2')}
           size="md"
         />
         <span className={`presence-dot ${meta.dot}`} aria-hidden="true" />
@@ -133,7 +133,7 @@ export default function UserStatus({
         ) : (
           <div className="card-subtle" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, fontWeight: 500 }}>
-              <UserPlus size={15} color="#F4B8CC" />
+              <UserPlus size={15} color="#5D92C1" />
               <span>Waiting for your study partner</span>
             </div>
             <p className="field-hint">

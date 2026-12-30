@@ -125,7 +125,7 @@ export default function Signup() {
 
           <button type="submit" className="btn btn-primary btn-lg btn-full" disabled={submitting}>
             {submitting ? (
-              <span className="spinner spinner-sm" style={{ borderTopColor: '#17171f' }} />
+              <span className="spinner spinner-sm" style={{ borderTopColor: '#ffffff' }} />
             ) : (
               <UserPlus size={16} />
             )}

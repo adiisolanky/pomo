@@ -18,7 +18,7 @@ import {
 import { useAuth } from '../hooks/useAuth';
 import { useRoom } from '../hooks/useRoom';
 
-const BRUSH_COLORS = ['#B8A5FF', '#F4B8CC', '#F4F1F8', '#9EE6C8', '#9AC7FF', '#F5CE8F'];
+const BRUSH_COLORS = ['#203040', '#5D92C1', '#9EC3E2', '#5F9E95', '#8A9DB0', '#C07C84'];
 const BATCH_INTERVAL_MS = 90;
 
 function drawSingleStroke(ctx, stroke, width, height) {
@@ -37,8 +37,8 @@ function drawSingleStroke(ctx, stroke, width, height) {
     ctx.fillStyle = 'rgba(0,0,0,1)';
   } else {
     ctx.globalCompositeOperation = 'source-over';
-    ctx.strokeStyle = stroke.color || '#B8A5FF';
-    ctx.fillStyle = stroke.color || '#B8A5FF';
+    ctx.strokeStyle = stroke.color || '#5D92C1';
+    ctx.fillStyle = stroke.color || '#5D92C1';
   }
 
   if (pts.length === 1) {
@@ -77,7 +77,7 @@ export default function DrawingBoard() {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [tool, setTool] = useState('pencil');
-  const [color, setColor] = useState('#B8A5FF');
+  const [color, setColor] = useState('#5D92C1');
   const [brushSize, setBrushSize] = useState(3);
   const [strokeCount, setStrokeCount] = useState(0);
   const [myUndoCount, setMyUndoCount] = useState(0);
@@ -362,8 +362,8 @@ export default function DrawingBoard() {
         }}
         aria-label="Open shared drawing board"
       >
-        <PenTool size={16} color="#B8A5FF" />
-        <span>Shared Board</span>
+        <PenTool size={14} />
+        <span>Board</span>
         {hasUnread && <span className="board-fab-dot" aria-label="New strokes from partner" />}
       </button>
     );
@@ -376,8 +376,8 @@ export default function DrawingBoard() {
     >
       <div className="board-header">
         <div className="board-title-group">
-          <PenTool size={15} color="#B8A5FF" />
-          <span>Shared Board</span>
+          <PenTool size={14} color="#5D92C1" />
+          <span>Board</span>
           <span className="badge badge-muted">{realtimeReady ? 'Live' : 'Connecting'}</span>
         </div>
 
